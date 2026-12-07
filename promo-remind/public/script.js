@@ -18,7 +18,8 @@ const CATEGORY_MENU = [
     { key: '',            label: 'Utama',                 short: 'Beranda', icon: 'i-c-house' },
     { key: 'hobbies',     label: 'Hobbies and Lifestyle', short: 'Hobbies', icon: 'i-c-star' },
     { key: 'living',      label: 'Home Living',           short: 'Living',  icon: 'i-c-sofa' },
-    { key: 'improvement', label: 'Home Improvement',      short: 'Improve', icon: 'i-c-wrench' }
+    { key: 'improvement', label: 'Home Improvement',      short: 'Improve', icon: 'i-c-wrench' },
+    { key: 'bank',        label: 'Bank',                  short: 'Bank',    icon: 'i-c-card' }
 ];
 let activeCategory = '';
 
@@ -188,7 +189,7 @@ function sanitizePromos(arr) {
             imageUrl: String(p.imageUrl || ''),
             description: String(p.description || ''),
             claimEndDate: dateOk(String(p.claimEndDate || '')) ? String(p.claimEndDate) : '',
-            category: ['hobbies', 'living', 'improvement'].includes(p.category) ? p.category : ''
+            category: ['hobbies', 'living', 'improvement', 'bank'].includes(p.category) ? p.category : ''
         }))
         .filter(p => p.title && dateOk(p.startDate) && dateOk(p.endDate) && isSafeImageUrl(p.imageUrl))
         .map(p => {
@@ -947,6 +948,22 @@ function renderCarousel() {
         captionTitle.textContent = activePromo.title;
         captionDesc.innerHTML = formatDescription(activePromo.description || '');
         captionDesc.classList.toggle('hidden', !(activePromo.description || '').trim());
+        // deskripsi panjang (mis. syarat & ketentuan promo bank) dilipat, bisa dibuka
+        let more = document.getElementById('descMore');
+        if (!more) {
+            more = document.createElement('button');
+            more.id = 'descMore'; more.type = 'button'; more.className = 'desc-more';
+            captionDesc.after(more);
+            more.onclick = () => {
+                const open = captionDesc.classList.toggle('desc-open');
+                more.textContent = open ? 'Sembunyikan' : 'Lihat selengkapnya';
+            };
+        }
+        const isLong = (activePromo.description || '').length > 350;
+        captionDesc.classList.remove('desc-open');
+        captionDesc.classList.toggle('desc-clamp', isLong);
+        more.classList.toggle('hidden', !isLong);
+        more.textContent = 'Lihat selengkapnya';
         caption.classList.remove('hidden');
     }
 
