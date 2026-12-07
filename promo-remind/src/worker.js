@@ -210,7 +210,7 @@ function validDate(s) {
 }
 
 // Kategori menu tambahan ('' = promo utama / Beranda)
-const CATEGORIES = ['hobbies', 'living', 'improvement'];
+const CATEGORIES = ['hobbies', 'living', 'improvement', 'bank'];
 
 function cleanPromo(p) {
     if (!p || typeof p !== 'object') return null;
