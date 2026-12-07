@@ -54,6 +54,7 @@
     body[data-cat="hobbies"]     { --cat: #a78bfa; }
     body[data-cat="living"]      { --cat: #2dd4bf; }
     body[data-cat="improvement"] { --cat: #fb923c; }
+    body[data-cat="bank"]        { --cat: #38bdf8; }
 
     .cat-tabs { display: none; }
     .cat-nav {
@@ -134,3 +135,7 @@ body.is-admin #promoTableWrap thead th:nth-child(2) { border-top-left-radius: 0;
 .bulk-bar button.danger { background: #e11d48; }
 .bulk-bar button.ghost { background: transparent; border: 1px solid #334155; color: #cbd5e1; }
 @media (max-width: 1023px) { .bulk-bar { bottom: calc(76px + env(safe-area-inset-bottom, 0px)); } }
+
+/* ===== Deskripsi panjang dilipat (syarat & ketentuan) ===== */
+.desc-clamp:not(.desc-open) { max-height: 7.5em; overflow: hidden; -webkit-mask-image: linear-gradient(#000 55%, transparent); mask-image: linear-gradient(#000 55%, transparent); }
+.desc-more { margin-top: 6px; background: none; border: 0; padding: 4px 0; color: var(--cat); font-size: 12px; font-weight: 700; cursor: pointer; }
